@@ -1,0 +1,70 @@
+{
+ "Circuito (fonte principal)": {
+   "prefix":["circuito","fonte"], "description":"Inicializa circuito e fonte equivalente. Ajuste as impedâncias para seu modelo.",
+   "body":["Clear", "Set DefaultBaseFrequency=${1:60}", "New Circuit.${2:MinhaRede} bus1=${3:B1} phases=3 basekv=${4:13.8} pu=1 angle=0 frequency=${1:60}", "Set VoltageBases=[${5:13.8}, ${6:115}, ${7:230}]", "CalcVoltageBases"]
+ },
+ "Transformador (dois enrolamentos)": {
+   "prefix":["trafo","transformador"], "description":"Transformador trifásico; XHL e %Rs expressos em % na base do trafo.",
+   "body":["New Transformer.${1:T1} phases=3 windings=2 XHL=${2:5.0}", "~ wdg=1 bus=${3:B1} conn=${4:wye} kV=${5:13.8} kVA=${6:10000}", "~ wdg=2 bus=${7:B2} conn=${8:wye} kV=${9:230} kVA=${10:10000}", "~ %Rs=[${11:0.2} ${12:0.2}]"]
+ },
+ "Linha (sequências)": {
+   "prefix":["linha","line"], "description":"Linha em parâmetros de sequência por unidade de comprimento.",
+   "body":["New Line.${1:L1} phases=3 bus1=${2:B1} bus2=${3:B2}", "~ length=${4:1} units=${5:km}", "~ r1=${6:0.1} x1=${7:0.3} c1=${8:3.0}", "~ r0=${9:0.3} x0=${10:0.9} c0=${11:1.0}", "~ normamps=${12:200} emergamps=${13:300}"]
+ },
+ "Código de linha (LineCode)": {
+   "prefix":"linecode", "description":"Parâmetros elétricos reutilizáveis para linhas.",
+   "body":["New LineCode.${1:LC1} nphases=3 units=${2:km}", "~ r1=${3:0.1} x1=${4:0.3} c1=${5:3}", "~ r0=${6:0.3} x0=${7:0.9} c0=${8:1}", "~ normamps=${9:200}"]
+ },
+ "Carga (P e Q)": {
+   "prefix":["carga","load"], "description":"Carga de potência constante, kW e kvar.",
+   "body":["New Load.${1:C1} phases=3 bus1=${2:B4} conn=${3:wye} kV=${4:230}", "~ kW=${5:1000} kvar=${6:500} model=1"]
+ },
+ "Gerador": {
+   "prefix":["gerador","generator"], "description":"Gerador de potência ativa e reativa especificadas.",
+   "body":["New Generator.${1:G1} phases=3 bus1=${2:B3} conn=wye kV=${3:13.8}", "~ kW=${4:10000} kvar=${5:0} kVA=${6:15000} model=${7:1}"]
+ },
+ "Geração fotovoltaica (PVSystem)": {
+   "prefix":["solar","pvsystem","fv"], "description":"Arranjo fotovoltaico; potência de inversor e Pmpp.",
+   "body":["New PVSystem.${1:PV1} phases=3 bus1=${2:B4} conn=wye kV=${3:0.38}", "~ kVA=${4:100} Pmpp=${5:90} irradiance=${6:1} pf=${7:1}"]
+ },
+ "Armazenamento": {
+   "prefix":["storage","bateria"], "description":"Armazenamento de energia com potência e capacidade.",
+   "body":["New Storage.${1:BAT1} phases=3 bus1=${2:B5} conn=wye kV=${3:0.38}", "~ kVA=${4:100} kWrated=${5:100} kWhrated=${6:200}", "~ %stored=${7:50} state=${8:idling}"]
+ },
+ "Banco de capacitores": {
+   "prefix":["capacitor","banco"], "description":"Banco de capacitores com potência nominal em kvar.",
+   "body":["New Capacitor.${1:BC1} phases=3 bus1=${2:B5} conn=wye kV=${3:13.8}", "~ kvar=${4:600} numsteps=${5:1}"]
+ },
+ "Regulador de tensão": {
+   "prefix":["regcontrol","regulador"], "description":"Controle do tap de transformador.",
+   "body":["New RegControl.${1:REG1} transformer=${2:T1} winding=${3:2}", "~ vreg=${4:120} band=${5:2} ptratio=${6:60} ctprim=${7:700}"]
+ },
+ "Curva de carga diária": {
+   "prefix":["loadshape","curva"], "description":"Multiplicadores horários com vetor ou arquivo.",
+   "body":["New LoadShape.${1:Curva1} npts=${2:24} interval=${3:1}", "~ mult=[${4:1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1}]"]
+ },
+ "Monitor": {
+   "prefix":"monitor", "description":"Registra resultados de um ramo ou equipamento.",
+   "body":["New Monitor.${1:M1} element=${2:Line.L1} terminal=${3:1} mode=${4:0}"]
+ },
+ "Medidor de energia": {
+   "prefix":["energymeter","medidor"], "description":"Define medidor de energia e perdas.",
+   "body":["New EnergyMeter.${1:EM1} element=${2:Line.L1} terminal=${3:1}"]
+ },
+ "Arquivo auxiliar": {
+   "prefix":["redirect","importar"], "description":"Inclui comandos de outro arquivo .dss.",
+   "body":["Redirect \"${1:Linhas.dss}\""]
+ },
+ "Arquivo compilado": {
+   "prefix":"compile", "description":"Compila arquivo .dss e altera diretório corrente conforme o motor.",
+   "body":["Compile \"${1:Master.dss}\""]
+ },
+ "Configurar bases de tensão": {
+   "prefix":["bases","voltagebases"], "description":"Define bases e calcula tensões base do circuito.",
+   "body":["Set VoltageBases=[${1:13.8}, ${2:115}, ${3:230}]", "CalcVoltageBases"]
+ },
+ "Seção de comentários": {
+   "prefix":"secao", "description":"Cabeçalho de separação do arquivo DSS.",
+   "body":["! ---------------------------------------------------------", "! ${1:TÍTULO DA SEÇÃO}", "! ---------------------------------------------------------"]
+ }
+}

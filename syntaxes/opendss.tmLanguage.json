@@ -1,0 +1,18 @@
+{
+  "name":"OpenDSS BR",
+  "scopeName":"source.opendss",
+  "fileTypes":["dss"],
+  "patterns":[
+    {"name":"comment.line.exclamation.opendss","match":"!.*$"},
+    {"name":"comment.line.double-slash.opendss","match":"//.*$"},
+    {"name":"string.quoted.double.opendss","begin":"\"","end":"\""},
+    {"name":"string.quoted.single.opendss","begin":"'","end":"'"},
+    {"name":"keyword.control.opendss","match":"(?i)^\\s*(?:new|edit|set|solve|clear|redirect|compile|disable|enable|show|export|plot|calcvoltagebases|reset|sample|save|close|open|more|batchedit|select|help|quit|query|about|setbusxy|buscoords|makeseqpos|makeposseq|cd|interpolate)\\b"},
+    {"name":"keyword.operator.continuation.opendss","match":"^\\s*~"},
+    {"name":"keyword.operator.question.opendss","match":"^\\s*\\?"},
+    {"name":"entity.name.type.opendss","match":"(?i)\\b(circuit|vsource|isource|line|linecode|linegeometry|linespacing|wiredata|cndata|tsdata|transformer|xfmrcode|autotrans|load|generator|capacitor|reactor|pvsystem|storage|storagecontroller|regcontrol|energymeter|monitor|loadshape|xycurve|tshape|spectrum|swtcontrol|relay|fuse|recloser|fault|gictransformer|invcontrol|upfc|growthshape|priceshape|tcc_curve)\\b(?=\\.)"},
+    {"name":"variable.parameter.opendss","match":"(?i)(?<![\\w.])%?[a-z_][\\w%]*(?=\\s*=)"},
+    {"name":"constant.numeric.opendss","match":"(?<![\\w.])[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?\\b"},
+    {"name":"constant.language.opendss","match":"(?i)\\b(yes|no|true|false|wye|delta|snapshot|daily|yearly|dutycycle|direct|static|time|off|km|mi|kft|ft|m|none|charging|discharging|idling)\\b"}
+  ]
+}

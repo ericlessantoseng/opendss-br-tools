@@ -1,0 +1,177 @@
+{
+  "name": "opendss-br-tools",
+  "displayName": "OpenDSS BR Tools",
+  "description": "IntelliSense OpenDSS com contexto de valores, listas, ordem de propriedades e documentação completa em português.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets"
+  ],
+  "keywords": [
+    "OpenDSS",
+    "DSS",
+    "IntelliSense",
+    "português",
+    "power systems"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:opendss-br",
+    "onCommand:opendssbr.formatFile",
+    "onCommand:opendssbr.insertComponent",
+    "onCommand:opendssbr.showHelp"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "opendss-br",
+        "aliases": [
+          "OpenDSS",
+          "DSS"
+        ],
+        "extensions": [
+          ".dss"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "opendss-br",
+        "scopeName": "source.opendss",
+        "path": "./syntaxes/opendss.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "opendss-br",
+        "path": "./snippets/opendss.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "opendssbr.formatFile",
+        "title": "OpenDSS: Formatar arquivo DSS (seguro)"
+      },
+      {
+        "command": "opendssbr.insertComponent",
+        "title": "OpenDSS: Inserir componente (modelo)"
+      },
+      {
+        "command": "opendssbr.showHelp",
+        "title": "OpenDSS: Abrir ajuda completa (português)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "opendssbr.formatFile",
+          "when": "editorLangId == opendss-br",
+          "group": "1_modification"
+        },
+        {
+          "command": "opendssbr.insertComponent",
+          "when": "editorLangId == opendss-br",
+          "group": "1_modification"
+        },
+        {
+          "command": "opendssbr.showHelp",
+          "when": "editorLangId == opendss-br",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OpenDSS BR Tools",
+      "properties": {
+        "opendssbr.format.indentContinuation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Recuar linhas de continuação (~) sem alterar comandos e valores."
+        },
+        "opendssbr.format.indentSize": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Quantidade de espaços na indentação das continuações."
+        },
+        "opendssbr.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir avisos preventivos sobre a edição dos arquivos DSS."
+        },
+        "opendssbr.diagnostics.checkPaths": {
+          "type": "boolean",
+          "default": true,
+          "description": "Avisar informativamente sobre caminhos Compile/Redirect não encontrados relativos ao arquivo atual."
+        },
+        "opendssbr.diagnostics.unknownProperties": {
+          "type": "string",
+          "enum": [
+            "off",
+            "information"
+          ],
+          "default": "off",
+          "description": "Exibir propriedades não catalogadas como informação (evita falsos erros em versões novas)."
+        },
+        "opendssbr.diagnostics.maxProblems": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 1000,
+          "description": "Quantidade máxima de avisos por arquivo."
+        },
+        "opendssbr.suggestions.buses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sugerir barras encontradas nos arquivos DSS do projeto."
+        },
+        "opendssbr.suggestions.projectSymbols": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sugerir objetos declarados em outros arquivos DSS do projeto."
+        },
+        "opendssbr.navigation.renameEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Permitir F2 para renomear objetos e barras com referências reconhecidas no projeto; revisar a prévia antes de confirmar."
+        },
+        "opendssbr.index.maxFiles": {
+          "type": "integer",
+          "default": 2000,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Máximo de arquivos DSS indexados. Arquivos acima de 2 MB são ignorados."
+        },
+        "opendssbr.diagnostics.references": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mostrar informação para referência a objeto não localizada no projeto (não indica necessariamente erro no motor)."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[opendss-br]": {
+        "editor.quickSuggestions": {
+          "other": "on",
+          "comments": "off",
+          "strings": "on"
+        },
+        "editor.suggestOnTriggerCharacters": true,
+        "editor.formatOnPaste": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.wordBasedSuggestions": "off",
+        "editor.suggest.showStatusBar": true,
+        "editor.suggest.showInlineDetails": true
+      }
+    }
+  }
+}
